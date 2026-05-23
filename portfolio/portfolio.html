@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+:root{
+  --bg: #0a0a0a;
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.7);
+  --eye-bg: #ffffff;
+  --pupil: #0a0a0a;
+}
+
+.light-theme{
+  --bg: #f7f7fb;
+  --text: #0a0a0a;
+  --muted: rgba(0,0,0,0.6);
+  --eye-bg: #ffffff;
+  --pupil: #0a0a0a;
+}
+
+body {
+  background: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.2), transparent 22%),
+              radial-gradient(circle at 85% 10%, rgba(236, 72, 153, 0.16), transparent 20%),
+              radial-gradient(circle at 50% 85%, rgba(34, 197, 94, 0.14), transparent 25%),
+              var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  perspective: 1200px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  right: 8%;
+  top: 12%;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.95), rgba(255,255,255,0.7) 38%, rgba(255,255,255,0.18) 65%, transparent 82%);
+  box-shadow: 0 0 80px rgba(255,255,255,0.2);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.celestial {
+  position: fixed;
+  top: 18%;
+  left: 14%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  transform-style: preserve-3d;
+  animation: orbit 24s linear infinite;
+  will-change: transform, opacity;
+}
+
+.celestial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(255,255,255,0.95), rgba(255,255,255,0.5) 24%, rgba(255,255,255,0.05) 60%, transparent 75%);
+  filter: blur(1px);
+}
+
+.celestial::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.95;
+  filter: blur(0.5px);
+}
+
+body:not(.light-theme) .celestial {
+  background: radial-gradient(circle at 35% 35%, rgba(247, 250, 255, 0.96), rgba(203, 213, 225, 0.9) 18%, rgba(148, 163, 184, 0.25) 45%, transparent 65%);
+  box-shadow: 0 0 110px rgba(203, 213, 225, 0.18);
+}
+
+.light-theme .celestial {
+  background: radial-gradient(circle at 35% 35%, rgba(253, 224, 71, 0.96), rgba(245, 158, 11, 0.9) 20%, rgba(245, 158, 11, 0.25) 45%, transparent 70%);
+  box-shadow: 0 0 120px rgba(245, 158, 11, 0.28);
+}
+
+@keyframes orbit {
+  0% { transform: translate3d(-20px, 0, 0) rotateX(15deg) rotateY(0deg); }
+  25% { transform: translate3d(60px, -20px, 30px) rotateX(18deg) rotateY(45deg); }
+  50% { transform: translate3d(120px, 40px, 0px) rotateX(15deg) rotateY(90deg); }
+  75% { transform: translate3d(60px, 90px, -20px) rotateX(12deg) rotateY(135deg); }
+  100% { transform: translate3d(-20px, 0, 0) rotateX(15deg) rotateY(180deg); }
+}
+
+.light-theme::after {
+  background: radial-gradient(circle at 50% 50%, rgba(253,224,71,0.96), rgba(245,158,11,0.9) 30%, rgba(245,158,11,0.35) 52%, transparent 68%),
+              radial-gradient(circle at 45% 45%, rgba(255,255,255,0.9), transparent 28%);
+  box-shadow: 0 0 120px rgba(245, 158, 11, 0.35);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+
+.hero h1 {
+  font-size: 4rem;
+  letter-spacing: 2px;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: fadeUp 1s ease forwards, gradientMove 8s ease infinite;
+  background: linear-gradient(90deg, #ff7a18, #af0de9, #4ade80, #38bdf8, #f472b6);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin-top: 15px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.3s, gradientMove 8s ease infinite;
+  background: linear-gradient(90deg, #ff7a18, #af0de9, #4ade80, #38bdf8, #f472b6);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.html-logo {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 10px;
+}
+
+.html-logo svg {
+  width: 70px;
+  height: 70px;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.image-container img {
+  width: 100%;
+  max-width: 680px;
+  border-radius: 24px;
+  background: none;
+  box-shadow: none;
+}
+
+.about {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.about p {
+  max-width: 850px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  animation: fadeUp 1s ease forwards 0.4s, gradientMove 8s ease infinite;
+  background: linear-gradient(90deg, #ff7a18, #af0de9, #4ade80, #38bdf8, #f472b6);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.projects {
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.projects p {
+  max-width: 850px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  animation: fadeUp 1s ease forwards 0.5s, gradientMove 8s ease infinite;
+  background: linear-gradient(90deg, #ff7a18, #af0de9, #4ade80, #38bdf8, #f472b6);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll section */
+.section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 300px;
+  height: 400px;
+  background: #111;
+  border-radius: 20px;
+  transition: 0.5s;
+  transform: translateY(100px);
+  opacity: 0;
+}
+
+.card.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Hover animation */
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* Animation keyframes */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.thunder-overlay {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10002;
+  transition: opacity 200ms ease-out;
+  mix-blend-mode: screen;
+}
+
+.rain .drop {
+  position: absolute;
+  top: -10%;
+  width: 2px;
+  background: rgba(29, 78, 216, 0.45);
+  filter: blur(0.8px);
+  opacity: 0.75;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh);
+    opacity: 0;
+  }
+}
+
+body {
+  cursor: none;
+}
+
+.eyeball-cursor {
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  width: 80px;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.eye {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--eye-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.15);
+}
+
+.pupil {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pupil);
+  transition: transform 0.05s ease;
+}
+
+/* Theme toggle button */
+#theme-toggle {
+  position: fixed;
+  right: 18px;
+  top: 14px;
+  width: 46px;
+  height: 46px;
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+#theme-toggle svg path { fill: var(--text); }
+
+.light-theme #theme-toggle { border-color: rgba(0,0,0,0.08); }
+
+.hero,
+.about,
+.image-container,
+.projects {
+  position: relative;
+  z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="eyeball-cursor">
+  <div class="eye">
+    <div class="pupil"></div>
+  </div>
+  <div class="eye">
+    <div class="pupil"></div>
+  </div>
+</div>
+
+<button id="theme-toggle" aria-label="Toggle theme">
+  <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="#fff"/>
+  </svg>
+</button>
+
+<div class="celestial" aria-hidden="true"></div>
+<div class="rain"></div>
+<div class="thunder-overlay" aria-hidden="true"></div>
+<section class="hero">
+  <h1>Arnesh</h1>
+  <div class="html-logo">
+    <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-label="HTML5 logo">
+      <path fill="#E44D26" d="M19.5 4.5h89l-8.1 90.9-35.9 10-35.9-10z"/>
+      <path fill="#F16529" d="M64 116.7l28.8-8 6.9-77.4H64z"/>
+      <path fill="#EBEBEB" d="M64 66.5h-14.9l1 11.7H64v-11.7zm0-22.5h-44.6l1 11.7H64V44z"/>
+      <path fill="#fff" d="M64 66.5h13.9l-1.4 16.8L64 86.1v10.6l24.7-6.8 1.7-19.2H64v-10.6z"/>
+      <path fill="#fff" d="M64 44v11.7h24.3l1-11.7z"/>
+    </svg>
+  </div>
+  <p>Developer • web Designer</p>
+  <p>Hi, I’m Arnesh, a 17-year-old aspiring web developer from Tamil Nadu.</p>
+  <p>I have experience working with HTML, CSS, JavaScript, and PHP, and I enjoy creating clean, modern, and interactive websites.</p>
+  <p>I am currently pursuing my studies at PSG Polytechnic College, where I continue to improve my skills and explore new technologies.</p>
+</section>
+
+<section class="image-container">
+  <img src="learnlike_logo.jpg" alt="LearnLike logo">
+</section>
+
+<section class="about">
+  <p>I successfully completed an internship at Learn Like, where I had the opportunity to learn and work with a variety of programming languages. This experience helped me strengthen my technical foundation, improve my problem-solving abilities, and gain valuable real-world development experience.</p>
+</section>
+
+<section class="projects">
+  <p>Projects I have worked on include an e-commerce website, a resume/portfolio website, web forms, and an informational project about Coimbatore.</p>
+</section>
+
+<script>
+// Scroll animation
+const cards = document.querySelectorAll('.card');
+
+const heroSection = document.querySelector('.hero');
+const aboutSection = document.querySelector('.about');
+const projectsSection = document.querySelector('.projects');
+
+window.addEventListener('scroll', () => {
+  const triggerBottom = window.innerHeight * 0.8;
+
+  cards.forEach(card => {
+    const cardTop = card.getBoundingClientRect().top;
+
+    if (cardTop < triggerBottom) {
+      card.classList.add('active');
+    }
+  });
+
+  const scrollY = window.scrollY;
+  const fadeOutEnd = window.innerHeight * 0.6;
+  const fadeInStart = window.innerHeight * 0.3;
+  const imageFadeStart = window.innerHeight * 0.35;
+  const imageFadeEnd = window.innerHeight * 0.85;
+  const projectsFadeStart = window.innerHeight * 0.8;
+  const projectsFadeEnd = window.innerHeight * 1.2;
+
+  heroSection.style.opacity = Math.max(0, 1 - scrollY / fadeOutEnd);
+  aboutSection.style.opacity = Math.min(1, Math.max(0, (scrollY - fadeInStart) / (fadeOutEnd - fadeInStart)));
+  document.querySelector('.image-container').style.opacity = Math.min(1, Math.max(0, 1 - ((scrollY - imageFadeStart) / (imageFadeEnd - imageFadeStart))));
+  projectsSection.style.opacity = Math.min(1, Math.max(0, (scrollY - projectsFadeStart) / (projectsFadeEnd - projectsFadeStart)));
+});
+
+// Mouse move parallax
+document.addEventListener("mousemove", (e) => {
+  const x = (window.innerWidth / 2 - e.pageX) / 25;
+  const y = (window.innerHeight / 2 - e.pageY) / 25;
+
+  document.body.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+
+  const eyes = document.querySelectorAll('.eye');
+  const pupils = document.querySelectorAll('.pupil');
+
+  eyes.forEach((eye, idx) => {
+    const rect = eye.getBoundingClientRect();
+    const pupil = pupils[idx];
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const angle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
+    const distance = 8;
+    const px = Math.cos(angle) * distance;
+    const py = Math.sin(angle) * distance;
+    pupil.style.transform = `translate(${px}px, ${py}px)`;
+  });
+});
+
+const rainContainer = document.querySelector('.rain');
+function createDrop() {
+  const drop = document.createElement('div');
+  const left = Math.random() * 100;
+  const duration = 0.7 + Math.random() * 0.8;
+  const height = 15 + Math.random() * 45;
+
+  drop.className = 'drop';
+  drop.style.left = `${left}%`;
+  drop.style.height = `${height}px`;
+  drop.style.animationDuration = `${duration}s`;
+  drop.style.opacity = `${0.25 + Math.random() * 0.35}`;
+
+  rainContainer.appendChild(drop);
+  setTimeout(() => drop.remove(), duration * 1000);
+}
+
+setInterval(createDrop, 80);
+
+// Theme toggle logic
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+
+const moonSVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor"/></svg>';
+const sunSVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.76 4.84l-1.8-1.79L3.17 4.84l1.79 1.79 1.8-1.79zM1 13h3v-2H1v2zm10 9h2v-3h-2v3zm7.24-2.76l1.79 1.79 1.79-1.79-1.79-1.79-1.79 1.79zM20 11v2h3v-2h-3zM4.22 19.78l1.79-1.79-1.79-1.79-1.79 1.79 1.79 1.79zM11 1h2v3h-2V1zm6.24 4.22l1.79 1.79 1.79-1.79-1.79-1.79-1.79 1.79zM12 7a5 5 0 100 10 5 5 0 000-10z" fill="currentColor"/></svg>';
+
+function setTheme(theme){
+  if(theme === 'light'){
+    document.documentElement.classList.add('light-theme');
+    themeToggle.innerHTML = sunSVG;
+  } else {
+    document.documentElement.classList.remove('light-theme');
+    themeToggle.innerHTML = moonSVG;
+  }
+  localStorage.setItem('theme', theme);
+}
+
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.classList.contains('light-theme') ? 'light' : 'dark';
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// Initialize theme
+const savedTheme = localStorage.getItem('theme') || 'dark';
+setTheme(savedTheme);
+</script>
+
+</body>
+</html>
